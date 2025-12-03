@@ -15,6 +15,7 @@
     <div class="flex gap-2">
       <% back_url = url_for(controller: 'omdb', action: 'search', q: params[:q], page: params[:page], type: params[:type], year: params[:year]) %>
       <%= link_to 'Back to results', back_url, class: "btn" %>
+      <%= button_to "Save to database", save_omdb_by_id_path(@movie["imdbID"]), method: :post, class: "btn" %>
     </div>
   </div>
 

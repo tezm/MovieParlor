@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  movie: one
+  source: MyString
+  value: MyString
+  normalized_value: 9.99
+
+two:
+  movie: two
+  source: MyString
+  value: MyString
+  normalized_value: 9.99

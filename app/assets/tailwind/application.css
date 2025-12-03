@@ -5,4 +5,23 @@
     .btn {
         @apply inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500;
     }
+
+    .navbar {
+        @apply bg-white shadow;
+    }
+
+    /* Container */
+    .navbar-container {
+        @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-16 items-center;
+    }
+
+    /* Logo */
+    .navbar-logo {
+        @apply text-xl font-bold text-gray-800;
+    }
+
+    /* Desktop links */
+    .navbar-links  {
+        @apply border-b-2 border-transparent hover:border-blue-500 text-gray-700 inline-flex items-center px-1 pt-1 text-sm font-medium;
+    }
 }

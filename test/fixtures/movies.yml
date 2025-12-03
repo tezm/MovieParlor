@@ -1,0 +1,51 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  year: MyString
+  rated: MyString
+  released: 2025-12-03
+  runtime: MyString
+  genre: MyString
+  director: MyString
+  writer: MyString
+  actors: MyString
+  plot: MyText
+  language: MyString
+  country: MyString
+  awards: MyString
+  poster: MyString
+  metascore: 1
+  imdb_rating: 9.99
+  imdb_votes: 1
+  imdb_id: MyString
+  omdb_type: MyString
+  dvd: 2025-12-03
+  box_office: MyString
+  production: MyString
+  website: MyString
+
+two:
+  title: MyString
+  year: MyString
+  rated: MyString
+  released: 2025-12-03
+  runtime: MyString
+  genre: MyString
+  director: MyString
+  writer: MyString
+  actors: MyString
+  plot: MyText
+  language: MyString
+  country: MyString
+  awards: MyString
+  poster: MyString
+  metascore: 1
+  imdb_rating: 9.99
+  imdb_votes: 1
+  imdb_id: MyString
+  omdb_type: MyString
+  dvd: 2025-12-03
+  box_office: MyString
+  production: MyString
+  website: MyString

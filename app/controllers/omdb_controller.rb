@@ -48,6 +48,17 @@ class OmdbController < ApplicationController
     render json: data
   end
 
+  # POST /omdb/id/:id/save
+  def save_by_id
+    imdb_id = params.require(:id)
+    movie = OmdbImport.call(imdb_id: imdb_id)
+
+    respond_to do |format|
+      format.html { redirect_to movie_path(movie), notice: "Saved #{movie.title}" }
+      format.json { render json: movie.as_json(include: :ratings), status: :created }
+    end
+  end
+
   private
 
   def omdb_client

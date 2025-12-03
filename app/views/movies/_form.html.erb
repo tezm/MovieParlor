@@ -1,0 +1,132 @@
+<%= form_with(model: movie, class: "contents") do |form| %>
+  <% if movie.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(movie.errors.count, "error") %> prohibited this movie from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% movie.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:title].none?, "border-red-400 focus:outline-red-600": movie.errors[:title].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :year %>
+    <%= form.text_field :year, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:year].none?, "border-red-400 focus:outline-red-600": movie.errors[:year].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :rated %>
+    <%= form.text_field :rated, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:rated].none?, "border-red-400 focus:outline-red-600": movie.errors[:rated].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :released %>
+    <%= form.date_field :released, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:released].none?, "border-red-400 focus:outline-red-600": movie.errors[:released].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :runtime %>
+    <%= form.text_field :runtime, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:runtime].none?, "border-red-400 focus:outline-red-600": movie.errors[:runtime].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :genre %>
+    <%= form.text_field :genre, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:genre].none?, "border-red-400 focus:outline-red-600": movie.errors[:genre].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :director %>
+    <%= form.text_field :director, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:director].none?, "border-red-400 focus:outline-red-600": movie.errors[:director].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :writer %>
+    <%= form.text_field :writer, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:writer].none?, "border-red-400 focus:outline-red-600": movie.errors[:writer].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :actors %>
+    <%= form.text_field :actors, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:actors].none?, "border-red-400 focus:outline-red-600": movie.errors[:actors].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :plot %>
+    <%= form.textarea :plot, rows: 4, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:plot].none?, "border-red-400 focus:outline-red-600": movie.errors[:plot].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :language %>
+    <%= form.text_field :language, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:language].none?, "border-red-400 focus:outline-red-600": movie.errors[:language].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :country %>
+    <%= form.text_field :country, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:country].none?, "border-red-400 focus:outline-red-600": movie.errors[:country].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :awards %>
+    <%= form.text_field :awards, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:awards].none?, "border-red-400 focus:outline-red-600": movie.errors[:awards].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :poster %>
+    <%= form.text_field :poster, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:poster].none?, "border-red-400 focus:outline-red-600": movie.errors[:poster].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :metascore %>
+    <%= form.number_field :metascore, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:metascore].none?, "border-red-400 focus:outline-red-600": movie.errors[:metascore].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :imdb_rating %>
+    <%= form.text_field :imdb_rating, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:imdb_rating].none?, "border-red-400 focus:outline-red-600": movie.errors[:imdb_rating].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :imdb_votes %>
+    <%= form.number_field :imdb_votes, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:imdb_votes].none?, "border-red-400 focus:outline-red-600": movie.errors[:imdb_votes].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :imdb_id %>
+    <%= form.text_field :imdb_id, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:imdb_id].none?, "border-red-400 focus:outline-red-600": movie.errors[:imdb_id].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :omdb_type %>
+    <%= form.text_field :omdb_type, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:omdb_type].none?, "border-red-400 focus:outline-red-600": movie.errors[:omdb_type].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :dvd %>
+    <%= form.date_field :dvd, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:dvd].none?, "border-red-400 focus:outline-red-600": movie.errors[:dvd].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :box_office %>
+    <%= form.text_field :box_office, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:box_office].none?, "border-red-400 focus:outline-red-600": movie.errors[:box_office].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :production %>
+    <%= form.text_field :production, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:production].none?, "border-red-400 focus:outline-red-600": movie.errors[:production].any?}] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.label :website %>
+    <%= form.text_field :website, class: ["block shadow-sm rounded-md border px-3 py-2 mt-2 w-full", {"border-gray-400 focus:outline-blue-600": movie.errors[:website].none?, "border-red-400 focus:outline-red-600": movie.errors[:website].any?}] %>
+  </div>
+
+  <div class="inline">
+    <%= form.submit class: "w-full sm:w-auto rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white inline-block font-medium cursor-pointer" %>
+  </div>
+<% end %>

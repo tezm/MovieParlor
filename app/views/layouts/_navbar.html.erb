@@ -1,0 +1,12 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="flex items-center">
+      <a href="/" class="navbar-logo">Movie Parlor</a>
+      <div class=" sm:flex sm:space-x-8">
+        <%= link_to "Movies", movies_path, class: "navbar-links" %>
+        <%= link_to "Ratings", ratings_path, class: "navbar-links" %>
+        <%= link_to "OMDB Search", url_for(controller: 'omdb', action: 'search'), class: "navbar-links"%>
+      </div>
+    </div>
+  </div>
+</nav>

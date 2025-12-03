@@ -1,0 +1,16 @@
+<%# Card-style partial for a Movie, similar to OMDb search cards %>
+<%= link_to movie_path(movie), class: "block rounded-md border border-gray-200 p-2 text-center no-underline text-inherit hover:shadow-sm transition" do %>
+  <% poster = movie.poster %>
+  <% if poster.present? && poster != "N/A" %>
+    <img src="<%= poster %>" alt="<%= h(movie.title) %> poster" class="w-full h-auto object-cover rounded" />
+  <% else %>
+    <div class="w-full h-64 flex items-center justify-center rounded bg-gray-100 text-gray-500">No Poster</div>
+  <% end %>
+
+  <div class="mt-2 font-semibold">
+    <%= h(movie.title) %>
+  </div>
+  <div class="text-sm text-gray-600">
+    <%= h(movie.year) %><% if movie.omdb_type.present? %> • <%= h(movie.omdb_type.to_s.capitalize) %><% end %>
+  </div>
+<% end %>

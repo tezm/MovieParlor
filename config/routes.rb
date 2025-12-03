@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  resources :ratings
+  resources :movies
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
@@ -17,5 +19,6 @@ Rails.application.routes.draw do
     get :search, to: "omdb#search"
     get "id/:id", to: "omdb#by_id", as: :omdb_by_id
     get :title, to: "omdb#by_title"
+    post 'id/:id/save', to: 'omdb#save_by_id', as: :save_omdb_by_id
   end
 end
