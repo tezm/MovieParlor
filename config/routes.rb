@@ -11,4 +11,11 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+
+  # OMDb proxy endpoints
+  scope :omdb do
+    get :search, to: "omdb#search"
+    get "id/:id", to: "omdb#by_id", as: :omdb_by_id
+    get :title, to: "omdb#by_title"
+  end
 end

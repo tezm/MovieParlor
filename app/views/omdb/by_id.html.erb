@@ -1,0 +1,139 @@
+<%# frozen_string_literal: true %>
+<%# View: Show a single OMDb item returned from OmdbController#by_id as @movie %>
+
+<% movie = @movie || {} %>
+<% def present_val(v); (v.present? && v != 'N/A') ? v : nil; end %>
+
+<div class="max-w-5xl mx-auto p-4">
+  <div class="flex items-center justify-between gap-4 flex-wrap">
+    <h1 class="m-0 text-2xl font-bold">
+      <%= h(movie["Title"]) %>
+      <% if present_val(movie["Year"]) %>
+        <span class="text-gray-600 font-normal">(<%= h(movie["Year"]) %>)</span>
+      <% end %>
+    </h1>
+    <div class="flex gap-2">
+      <% back_url = url_for(controller: 'omdb', action: 'search', q: params[:q], page: params[:page], type: params[:type], year: params[:year]) %>
+      <%= link_to 'Back to results', back_url, class: "btn" %>
+    </div>
+  </div>
+
+  <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="md:col-span-1">
+      <% poster = present_val(movie["Poster"]) %>
+      <% if poster %>
+        <img src="<%= poster %>" alt="<%= h(movie["Title"]) %> poster" class="w-full h-auto object-cover rounded-md border border-gray-200" />
+      <% else %>
+        <div class="w-full h-96 rounded-md border border-gray-200 bg-gray-100 text-gray-500 flex items-center justify-center">No Poster</div>
+      <% end %>
+
+      <div class="mt-3 grid gap-1 text-sm text-gray-700">
+        <% if present_val(movie["Rated"]) %>
+          <div><strong>Rated:</strong> <%= h(movie["Rated"]) %></div>
+        <% end %>
+        <% if present_val(movie["Released"]) %>
+          <div><strong>Released:</strong> <%= h(movie["Released"]) %></div>
+        <% end %>
+        <% if present_val(movie["Runtime"]) %>
+          <div><strong>Runtime:</strong> <%= h(movie["Runtime"]) %></div>
+        <% end %>
+        <% if present_val(movie["Genre"]) %>
+          <div><strong>Genre:</strong> <%= h(movie["Genre"]) %></div>
+        <% end %>
+        <% if present_val(movie["Type"]) %>
+          <div><strong>Type:</strong> <%= h(movie["Type"]).to_s.capitalize %></div>
+        <% end %>
+        <% if present_val(movie["Language"]) %>
+          <div><strong>Language:</strong> <%= h(movie["Language"]) %></div>
+        <% end %>
+        <% if present_val(movie["Country"]) %>
+          <div><strong>Country:</strong> <%= h(movie["Country"]) %></div>
+        <% end %>
+        <% if present_val(movie["Awards"]) %>
+          <div><strong>Awards:</strong> <%= h(movie["Awards"]) %></div>
+        <% end %>
+        <% if present_val(movie["BoxOffice"]) %>
+          <div><strong>Box Office:</strong> <%= h(movie["BoxOffice"]) %></div>
+        <% end %>
+        <% if present_val(movie["Production"]) %>
+          <div><strong>Production:</strong> <%= h(movie["Production"]) %></div>
+        <% end %>
+        <% if present_val(movie["Website"]) %>
+          <div><strong>Website:</strong> <a href="<%= h(movie["Website"]) %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Visit</a></div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-2 flex-wrap text-gray-600">
+        <% if present_val(movie["Director"]) %>
+          <div><strong>Director:</strong> <%= h(movie["Director"]) %></div>
+        <% end %>
+        <% if present_val(movie["Writer"]) %>
+          <div><strong>Writer:</strong> <%= h(movie["Writer"]) %></div>
+        <% end %>
+        <% if present_val(movie["Actors"]) %>
+          <div><strong>Actors:</strong> <%= h(movie["Actors"]) %></div>
+        <% end %>
+      </div>
+
+      <div class="mt-3">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h2 class="m-0 text-lg font-semibold">Plot</h2>
+          <% current_plot = (params[:plot].presence || 'short').to_s.downcase %>
+          <% other_plot = current_plot == 'full' ? 'short' : 'full' %>
+          <% # Preserve search context (q/page/type/year) when toggling plot so Back works consistently %>
+          <%= link_to "Show #{other_plot.capitalize} Plot", omdb_by_id_path(id: movie["imdbID"], plot: other_plot, q: params[:q], page: params[:page], type: params[:type], year: params[:year]), class: 'text-sm text-blue-600 hover:underline' %>
+        </div>
+        <% if present_val(movie["Plot"]) %>
+          <p class="mt-2 leading-relaxed text-gray-800"><%= h(movie["Plot"]) %></p>
+        <% else %>
+          <p class="text-gray-500">Plot not available.</p>
+        <% end %>
+      </div>
+
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+        <div class="rounded-md border border-gray-200 p-2">
+          <div class="text-sm text-gray-600">IMDB Rating</div>
+          <div class="text-xl font-bold">
+            <% if present_val(movie["imdbRating"]) %>
+              <%= h(movie["imdbRating"]) %> / 10
+            <% else %>
+              N/A
+            <% end %>
+          </div>
+          <% if present_val(movie["imdbVotes"]) %>
+            <div class="text-sm text-gray-500">Votes: <%= h(movie["imdbVotes"]) %></div>
+          <% end %>
+        </div>
+
+        <div class="rounded-md border border-gray-200 p-2">
+          <div class="text-sm text-gray-600">Metascore</div>
+          <div class="text-xl font-bold">
+            <%= present_val(movie["Metascore"]) || 'N/A' %>
+          </div>
+        </div>
+
+        <div class="rounded-md border border-gray-200 p-2">
+          <div class="text-sm text-gray-600">Ratings</div>
+          <% ratings = Array(movie["Ratings"]) %>
+          <% if ratings.any? %>
+            <ul class="mt-1 list-disc pl-5">
+              <% ratings.each do |r| %>
+                <li><%= h(r["Source"]) %>: <strong><%= h(r["Value"]) %></strong></li>
+              <% end %>
+            </ul>
+          <% else %>
+            <div>N/A</div>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="mt-4 text-gray-600 flex gap-3 flex-wrap">
+        <% if present_val(movie["DVD"]) %>
+          <div><strong>DVD:</strong> <%= h(movie["DVD"]) %></div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

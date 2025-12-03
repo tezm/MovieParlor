@@ -1,0 +1,85 @@
+<div class="max-w-6xl mx-auto p-4">
+  <h1 class="text-2xl font-bold">OMDb Search</h1>
+
+  <form action="/omdb/search" method="get" class="mt-2">
+    <label for="q" class="block text-sm font-medium text-gray-700">Title</label>
+    <input type="text" id="q" name="q" value="<%= h(@query) %>" placeholder="Search movies, series, episodes..." class="mt-1 w-full max-w-xl rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+    <div class="mt-2 flex flex-wrap items-end gap-2">
+      <div class="flex flex-col">
+        <label for="year" class="text-sm font-medium text-gray-700">Year (optional)</label>
+        <input type="number" id="year" name="year" value="<%= h(params[:year]) %>" placeholder="e.g. 2010" min="1870" max="2100" class="mt-1 w-40 rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-blue-500" />
+      </div>
+      <div class="flex flex-col">
+        <label for="type" class="text-sm font-medium text-gray-700">Type (optional)</label>
+        <select id="type" name="type" class="mt-1 w-40 rounded-md border border-gray-300 px-3 py-2 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+          <option value="" <%= params[:type].blank? ? 'selected' : '' %>>Any</option>
+          <option value="movie" <%= params[:type] == 'movie' ? 'selected' : '' %>>Movie</option>
+          <option value="series" <%= params[:type] == 'series' ? 'selected' : '' %>>Series</option>
+          <option value="episode" <%= params[:type] == 'episode' ? 'selected' : '' %>>Episode</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Search</button>
+    </div>
+  </form>
+
+  <div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+    <% @results.each do |item| %>
+      <%= link_to omdb_by_id_path(id: item["imdbID"], q: @query, page: params[:page], type: params[:type], year: params[:year]), class: "block rounded-md border border-gray-200 p-2 text-center no-underline text-inherit hover:shadow-sm transition" do %>
+        <% poster = item["Poster"] %>
+        <% if poster.present? && poster != "N/A" %>
+          <img src="<%= poster %>" alt="<%= h(item["Title"]) %> poster" class="w-full h-auto object-cover rounded" />
+        <% else %>
+          <div class="w-full h-64 flex items-center justify-center rounded bg-gray-100 text-gray-500">No Poster</div>
+        <% end %>
+        <div class="mt-2 font-semibold">
+          <%= h(item["Title"]) %>
+        </div>
+        <div class="text-sm text-gray-600">
+          <%= h(item["Year"]) %> • <%= h(item["Type"]).to_s.capitalize %>
+        </div>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%# Pagination controls: OMDb returns up to 10 items per page %>
+  <% if @query.present? && @total_results.to_i > 0 %>
+    <% per_page = 10 %>
+    <% current_page = (params[:page].presence || 1).to_i %>
+    <% total_pages = (@total_results.to_f / per_page).ceil %>
+    <% if total_pages > 1 %>
+      <nav class="mt-4 flex flex-wrap items-center justify-center gap-2">
+        <% first_page = 1 %>
+        <% prev_page = [current_page - 1, 1].max %>
+        <% next_page = [current_page + 1, total_pages].min %>
+        <% last_page = total_pages %>
+
+        <% q = @query %>
+        <% t = params[:type].presence %>
+        <% y = params[:year].presence %>
+
+        <%# First %>
+        <% if current_page > 1 %>
+          <%= link_to '« First', url_for(controller: 'omdb', action: 'search', q: q, type: t, year: y, page: first_page), class: "btn" %>
+          <%= link_to '‹ Prev', url_for(controller: 'omdb', action: 'search', q: q, type: t, year: y, page: prev_page), class: "btn" %>
+        <% else %>
+          <span class="text-gray-300">« First</span>
+          <span class="text-gray-300">‹ Prev</span>
+        <% end %>
+
+        <span>Page <strong><%= current_page %></strong> of <strong><%= total_pages %></strong></span>
+
+        <% if current_page < total_pages %>
+          <%= link_to 'Next ›', url_for(controller: 'omdb', action: 'search', q: q, type: t, year: y, page: next_page), class: "btn" %>
+          <%= link_to 'Last »', url_for(controller: 'omdb', action: 'search', q: q, type: t, year: y, page: last_page), class: "btn" %>
+        <% else %>
+          <span class="text-gray-300">Next ›</span>
+          <span class="text-gray-300">Last »</span>
+        <% end %>
+      </nav>
+    <% end %>
+  <% end %>
+
+  <% if @query.present? && @results.empty? %>
+    <p class="mt-2 text-gray-600">No results found.</p>
+  <% end %>
+</div>
