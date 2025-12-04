@@ -1,94 +1,110 @@
-<div id="<%= dom_id movie %>" class="w-full sm:w-auto my-5 space-y-5">
-  <div>
-    <strong class="block font-medium mb-1">Title:</strong>
-    <%= movie.title %>
+  <div class="max-w-5xl mx-auto p-4">
+    <div class="flex items-center justify-between gap-4 flex-wrap">
+      <h1 class="m-0 text-2xl font-bold">
+        <%= h(movie.title) %>
+        <% unless movie.year.nil? %>
+        <span class="text-gray-600 font-normal">(<%=  h(movie.year)  %>)</span>
+        <%  end %>
+      </h1>
+    </div>
+
+    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="md:col-span-1">
+        <% poster = movie.poster %>
+        <% if !poster.nil? %>
+          <img src="<%= poster %>" alt="<%= h(movie.title) %> poster" class="w-full h-auto object-cover rounded-md border border-gray-200" />
+        <% else %>
+          <div class="w-full h-96 rounded-md border border-gray-200 bg-gray-100 text-gray-500 flex items-center justify-center">No Poster</div>
+        <% end %>
+
+        <div class="mt-3 grid gap-1 text-sm text-gray-700">
+          <% unless movie.rated.nil? %>
+          <div><strong>Rated:</strong> <%=  h(movie.rated)  %></div>
+          <%  end %>
+          <% unless movie.released.nil? %>
+          <div><strong>Released:</strong> <%=  h(movie.released)  %></div>
+          <%  end %>
+          <% unless movie.runtime.nil? %>
+          <div><strong>Runtime:</strong> <%=  h(movie.runtime)  %></div>
+          <%  end %>
+          <% unless movie.genre.nil? %>
+          <div><strong>Genre:</strong> <%=  h(movie.genre)  %></div>
+          <%  end %>
+          <% unless movie.omdb_type.nil? %>
+          <div><strong>Type:</strong> <%=  h(movie.omdb_type).to_s.capitalize  %></div>
+          <%  end %>
+          <% unless movie.language.nil? %>
+          <div><strong>Language:</strong> <%=  h(movie.language)  %></div>
+          <%  end %>
+          <% unless movie.country.nil? %>
+          <div><strong>Country:</strong> <%=  h(movie.country)  %></div>
+          <%  end %>
+          <% unless movie.awards.nil? %>
+          <div><strong>Awards:</strong> <%=  h(movie.awards)  %></div>
+          <%  end %>
+          <% unless movie.box_office.nil? %>
+          <div><strong>Box Office:</strong> <%=  h(movie.box_office)  %></div>
+          <%  end %>
+          <% unless movie.production.nil? %>
+          <div><strong>Production:</strong> <%=  h(movie.production)  %></div>
+          <%  end %>
+          <% unless movie.website.nil? %>
+          <div><strong>Website:</strong>
+            <a href="<%=  h(movie.website)  %>" target="_blank" rel="noopener" class="text-blue-600 hover:underline">Visit</a>
+          </div>
+          <%  end %>
+        </div>
+      </div>
+
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-2 flex-wrap text-gray-600">
+          <% unless movie.director.nil? %>
+          <div><strong>Director:</strong> <%=  h(movie.director)  %></div>
+          <%  end %>
+          <% unless movie.writer.nil? %>
+          <div><strong>Writer:</strong> <%=  h(movie.writer)  %></div>
+          <%  end %>
+          <% unless movie.actors.nil? %>
+          <div><strong>Actors:</strong> <%=  h(movie.actors)  %></div>
+          <%  end %>
+        </div>
+
+        <div class="mt-3">
+          <% if !movie.plot.nil? %>
+            <p class="mt-2 leading-relaxed text-gray-800"><%= h(movie.plot) %></p>
+          <% else %>
+            <p class="text-gray-500">Plot not available.</p>
+          <% end %>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+          <div class="rounded-md border border-gray-200 p-2">
+            <div class="text-sm text-gray-600">IMDB Rating</div>
+            <div class="text-xl font-bold">
+              <% if !movie.imdb_rating.nil? %>
+                <%= h(movie.imdb_rating) %> / 10
+              <% else %>
+                N/A
+              <% end %>
+            </div>
+            <% unless movie.imdb_votes.nil? %>
+            <div class="text-sm text-gray-500">Votes:<%=  h(movie.imdb_votes)  %></div>
+            <%  end %>
+          </div>
+
+          <div class="rounded-md border border-gray-200 p-2">
+            <div class="text-sm text-gray-600">Metascore</div>
+            <div class="text-xl font-bold">
+              <%= movie.metascore.nil? ? 'N/A' : movie.metascore %>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-gray-600 flex gap-3 flex-wrap">
+          <% unless movie.dvd.nil? %>
+          <div><strong>DVD:</strong> <%=  h(movie.dvd)  %></div>
+          <%  end %>
+        </div>
+      </div>
+    </div>
   </div>
-  <div>
-    <strong class="block font-medium mb-1">Year:</strong>
-    <%= movie.year %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Rated:</strong>
-    <%= movie.rated %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Released:</strong>
-    <%= movie.released %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Runtime:</strong>
-    <%= movie.runtime %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Genre:</strong>
-    <%= movie.genre %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Director:</strong>
-    <%= movie.director %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Writer:</strong>
-    <%= movie.writer %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Actors:</strong>
-    <%= movie.actors %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Plot:</strong>
-    <%= movie.plot %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Language:</strong>
-    <%= movie.language %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Country:</strong>
-    <%= movie.country %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Awards:</strong>
-    <%= movie.awards %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Poster:</strong>
-    <%= movie.poster %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Metascore:</strong>
-    <%= movie.metascore %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Imdb rating:</strong>
-    <%= movie.imdb_rating %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Imdb votes:</strong>
-    <%= movie.imdb_votes %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Imdb:</strong>
-    <%= movie.imdb_id %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Omdb type:</strong>
-    <%= movie.omdb_type %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Dvd:</strong>
-    <%= movie.dvd %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Box office:</strong>
-    <%= movie.box_office %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Production:</strong>
-    <%= movie.production %>
-  </div>
-  <div>
-    <strong class="block font-medium mb-1">Website:</strong>
-    <%= movie.website %>
-  </div>
-</div>
