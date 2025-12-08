@@ -1,5 +1,5 @@
 <%# Card-style partial for a Movie, similar to OMDb search cards %>
-<%= link_to movie_path(movie), class: "block rounded-md border border-gray-200 p-2 text-center no-underline text-inherit hover:shadow-sm transition" do %>
+<%= link_to movie_path(movie, request.query_parameters), class: "block rounded-md border border-gray-200 p-2 text-center no-underline text-inherit hover:shadow-sm transition" do %>
   <% poster = movie.poster %>
   <% if poster.present? && poster != "N/A" %>
     <img src="<%= poster %>" alt="<%= h(movie.title) %> poster" class="w-full h-auto object-cover rounded" />

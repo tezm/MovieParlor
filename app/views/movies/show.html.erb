@@ -8,7 +8,7 @@
   <%= render @movie %>
 
   <%= link_to "Edit this movie", edit_movie_path(@movie), class: "btn bg-stone-600 hover:bg-stone-400" %>
-  <%= link_to "Back to movies", movies_path, class: "btn bg-stone-600 hover:bg-stone-400" %>
+  <%= link_to "Back to movies", movies_path(params.permit(:sort, :direction, :q, :year, :rated, :genre, :imdb_rating_min, :imdb_rating_max, :released_from, :released_to)), class: "btn bg-stone-600 hover:bg-stone-400" %>
   <%= button_to "Destroy this movie", @movie, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "btn bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
 
   <div class="mt-6 p-4 rounded-md border border-stone-300 bg-stone-50">

@@ -10,6 +10,84 @@
     <%= link_to "New movie", new_movie_path, class: "rounded-md px-3.5 py-2.5 bg-blue-600 hover:bg-blue-500 text-white block font-medium" %>
   </div>
 
+  <div class="mt-4">
+    <%= form_with url: movies_path, method: :get, local: true, class: "flex flex-col gap-3" do %>
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <label for="q" class="text-sm text-gray-700">Title</label>
+          <%= text_field_tag :q, (@filters && @filters[:q]), placeholder: "contains…", class: "rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="year" class="text-sm text-gray-700">Year</label>
+          <%= text_field_tag :year, (@filters && @filters[:year]), placeholder: "e.g. 1999", class: "w-24 rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="rated" class="text-sm text-gray-700">Rated</label>
+          <%= text_field_tag :rated, (@filters && @filters[:rated]), placeholder: "PG-13", class: "w-28 rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label for="genre" class="text-sm text-gray-700">Genre</label>
+          <%= text_field_tag :genre, (@filters && @filters[:genre]), placeholder: "e.g. Action", class: "w-32 rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700" for="imdb_rating_min">IMDb ≥</label>
+          <%= number_field_tag :imdb_rating_min, (@filters && @filters[:imdb_rating_min]), step: 0.1, min: 0, max: 10, class: "w-20 rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700" for="imdb_rating_max">IMDb ≤</label>
+          <%= number_field_tag :imdb_rating_max, (@filters && @filters[:imdb_rating_max]), step: 0.1, min: 0, max: 10, class: "w-20 rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700" for="released_from">Released from</label>
+          <%= date_field_tag :released_from, (@filters && @filters[:released_from]), class: "rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-gray-700" for="released_to">to</label>
+          <%= date_field_tag :released_to, (@filters && @filters[:released_to]), class: "rounded-md border-gray-300 text-sm px-2 py-1", onchange: "this.form.submit()" %>
+        </div>
+
+        <% if @filters && @filters.to_h.any? { |k,v| v.present? } %>
+          <%= link_to "Clear", movies_path(sort: @sort, direction: @direction), class: "btn" %>
+        <% end %>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-2">
+          <label for="sort" class="text-sm text-gray-700">Sort by</label>
+          <%= select_tag :sort,
+                options_for_select([
+                  ["Title", "title"],
+                  ["Year", "year"],
+                  ["Release date", "released"],
+                  ["IMDb rating", "imdb_rating"],
+                  ["IMDb votes", "imdb_votes"],
+                  ["Recently added", "created_at"]
+                ], @sort),
+                include_blank: false,
+                class: "rounded-md border-gray-300 text-sm",
+                onchange: "this.form.submit()" %>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="direction" class="text-sm text-gray-700">Order</label>
+          <%= select_tag :direction,
+                options_for_select([["Ascending", "asc"], ["Descending", "desc"]], @direction),
+                include_blank: false,
+                class: "rounded-md border-gray-300 text-sm",
+                onchange: "this.form.submit()" %>
+        </div>
+      </div>
+
+      <noscript>
+        <%= submit_tag "Apply", class: "rounded-md px-3 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm" %>
+      </noscript>
+    <% end %>
+  </div>
+
   <div id="movies" class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
     <% if @movies.any? %>
       <% @movies.each do |movie| %>
