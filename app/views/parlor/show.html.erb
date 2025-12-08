@@ -1,0 +1,50 @@
+<div class="max-w-5xl mx-auto py-6">
+  <% if @winner.present? %>
+    <h1 class="text-2xl font-bold mb-4">Movie Parlor — Winner</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+      <div>
+        <%= render partial: 'movies/movie_card', locals: { movie: @winner } %>
+      </div>
+      <div class="space-y-4">
+        <p class="text-lg">After 10 pairings, the winning movie is:</p>
+        <p class="text-xl font-semibold"><%= h(@winner.title) %></p>
+        <div class="flex gap-2">
+          <%= link_to 'View Details', movie_path(@winner), class: 'px-4 py-2 rounded bg-blue-600 text-white hover:bg-blue-700' %>
+          <%= button_to 'Start Over', movie_parlor_reset_path, method: :post, class: 'px-4 py-2 rounded bg-gray-200 hover:bg-gray-300' %>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <% current_round = (session[:parlor_rounds].to_i + 1) %>
+    <h1 class="text-2xl font-bold mb-1">Movie Parlor</h1>
+    <p class="text-gray-600 mb-6">Pick your favorite. Round <%= current_round %> of 10.</p>
+
+    <% if @left.nil? || @right.nil? %>
+      <div class="p-4 rounded bg-yellow-50 border border-yellow-200 mb-4">
+        Not enough movies to compare. Please add more movies or reset the parlor.
+      </div>
+      <%= button_to 'Reset', movie_parlor_reset_path, method: :post, class: 'px-4 py-2 rounded bg-gray-200 hover:bg-gray-300' %>
+    <% else %>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="space-y-3">
+          <%= render partial: 'movies/movie_card', locals: { movie: @left } %>
+          <%= form_with url: movie_parlor_pick_path, method: :post do |f| %>
+            <%= hidden_field_tag :selected_id, @left.id %>
+            <%= f.submit 'Pick this one', class: 'w-full px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700' %>
+          <% end %>
+        </div>
+        <div class="space-y-3">
+          <%= render partial: 'movies/movie_card', locals: { movie: @right } %>
+          <%= form_with url: movie_parlor_pick_path, method: :post do |f| %>
+            <%= hidden_field_tag :selected_id, @right.id %>
+            <%= f.submit 'Pick this one', class: 'w-full px-4 py-2 rounded bg-green-600 text-white hover:bg-green-700' %>
+          <% end %>
+        </div>
+      </div>
+
+      <div class="mt-6">
+        <%= button_to 'Reset', movie_parlor_reset_path, method: :post, class: 'px-4 py-2 rounded bg-gray-200 hover:bg-gray-300' %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

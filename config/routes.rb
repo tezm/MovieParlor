@@ -14,6 +14,11 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
+  # Movie Parlor — pairwise tournament page
+  get  'movie-parlor', to: 'parlor#show',  as: :movie_parlor
+  post 'movie-parlor/pick', to: 'parlor#pick', as: :movie_parlor_pick
+  post 'movie-parlor/reset', to: 'parlor#reset', as: :movie_parlor_reset
+
   # OMDb proxy endpoints
   scope :omdb do
     get :search, to: "omdb#search"
