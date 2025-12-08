@@ -22,13 +22,25 @@ class RatingsController < ApplicationController
   # POST /ratings or /ratings.json
   def create
     @rating = Rating.new(rating_params)
+    # Default to a per-movie user rating unless an explicit source is provided
+    @rating.source ||= 'user'
 
     respond_to do |format|
       if @rating.save
-        format.html { redirect_to @rating, notice: "Rating was successfully created." }
+        # If coming from a movie page, redirect back to the movie
+        if @rating.movie_id.present?
+          format.html { redirect_to movie_path(@rating.movie_id), notice: "Your rating was saved." }
+        else
+          format.html { redirect_to @rating, notice: "Rating was successfully created." }
+        end
         format.json { render :show, status: :created, location: @rating }
       else
-        format.html { render :new, status: :unprocessable_entity }
+        # When failing from a movie context, go back to the movie page
+        if @rating.movie
+          format.html { redirect_to movie_path(@rating.movie), alert: @rating.errors.full_messages.to_sentence }
+        else
+          format.html { render :new, status: :unprocessable_entity }
+        end
         format.json { render json: @rating.errors, status: :unprocessable_entity }
       end
     end
@@ -38,7 +50,11 @@ class RatingsController < ApplicationController
   def update
     respond_to do |format|
       if @rating.update(rating_params)
-        format.html { redirect_to @rating, notice: "Rating was successfully updated.", status: :see_other }
+        if @rating.movie_id.present?
+          format.html { redirect_to movie_path(@rating.movie_id), notice: "Your rating was updated.", status: :see_other }
+        else
+          format.html { redirect_to @rating, notice: "Rating was successfully updated.", status: :see_other }
+        end
         format.json { render :show, status: :ok, location: @rating }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -60,11 +76,11 @@ class RatingsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_rating
-      @rating = Rating.find(params.expect(:id))
+      @rating = Rating.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def rating_params
-      params.expect(rating: [ :movie_id, :source, :value, :normalized_value ])
+      params.require(:rating).permit(:movie_id, :source, :value, :normalized_value)
     end
 end

@@ -20,7 +20,7 @@ class RatingsControllerTest < ActionDispatch::IntegrationTest
       post ratings_url, params: { rating: { movie_id: @rating.movie_id, normalized_value: @rating.normalized_value, source: @rating.source, value: @rating.value } }
     end
 
-    assert_redirected_to rating_url(Rating.last)
+    assert_redirected_to movie_url(Rating.last.movie_id)
   end
 
   test "should show rating" do
@@ -35,7 +35,7 @@ class RatingsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update rating" do
     patch rating_url(@rating), params: { rating: { movie_id: @rating.movie_id, normalized_value: @rating.normalized_value, source: @rating.source, value: @rating.value } }
-    assert_redirected_to rating_url(@rating)
+    assert_redirected_to movie_url(@rating.movie_id)
   end
 
   test "should destroy rating" do

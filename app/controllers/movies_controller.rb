@@ -8,6 +8,7 @@ class MoviesController < ApplicationController
 
   # GET /movies/1 or /movies/1.json
   def show
+    @user_rating = @movie.ratings.find_or_initialize_by(source: 'user')
   end
 
   # GET /movies/new
@@ -60,11 +61,11 @@ class MoviesController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_movie
-      @movie = Movie.find(params.expect(:id))
+      @movie = Movie.find(params[:id])
     end
 
     # Only allow a list of trusted parameters through.
     def movie_params
-      params.expect(movie: [ :title, :year, :rated, :released, :runtime, :genre, :director, :writer, :actors, :plot, :language, :country, :awards, :poster, :metascore, :imdb_rating, :imdb_votes, :imdb_id, :omdb_type, :dvd, :box_office, :production, :website ])
+      params.require(:movie).permit(:title, :year, :rated, :released, :runtime, :genre, :director, :writer, :actors, :plot, :language, :country, :awards, :poster, :metascore, :imdb_rating, :imdb_votes, :imdb_id, :omdb_type, :dvd, :box_office, :production, :website)
     end
 end

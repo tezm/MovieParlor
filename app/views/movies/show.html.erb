@@ -7,7 +7,26 @@
 
   <%= render @movie %>
 
-  <%= link_to "Edit this movie", edit_movie_path(@movie), class: "w-full sm:w-auto text-center rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= link_to "Back to movies", movies_path, class: "w-full sm:w-auto text-center mt-2 sm:mt-0 sm:ml-2 rounded-md px-3.5 py-2.5 bg-gray-100 hover:bg-gray-50 inline-block font-medium" %>
-  <%= button_to "Destroy this movie", @movie, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "w-full rounded-md px-3.5 py-2.5 text-white bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+  <%= link_to "Edit this movie", edit_movie_path(@movie), class: "btn bg-stone-600 hover:bg-stone-400" %>
+  <%= link_to "Back to movies", movies_path, class: "btn bg-stone-600 hover:bg-stone-400" %>
+  <%= button_to "Destroy this movie", @movie, method: :delete, form_class: "sm:inline-block mt-2 sm:mt-0 sm:ml-2", class: "btn bg-red-600 hover:bg-red-500 font-medium cursor-pointer", data: { turbo_confirm: "Are you sure?" } %>
+
+  <div class="mt-6 p-4 rounded-md border border-stone-300 bg-stone-50">
+    <h2 class="font-semibold mb-3">Rate the movie</h2>
+    <% if @user_rating&.persisted? %>
+      <p class="mb-3">Current grade: <span class="font-bold"><%= (@user_rating.normalized_value || @user_rating.value).to_f %></span> / 10</p>
+    <% end %>
+
+    <%= form_with model: @user_rating, local: true do |f| %>
+      <%= f.hidden_field :movie_id, value: @movie.id %>
+      <div class="flex items-center space-x-3">
+        <label for="rating_value">Rate 1–10</label>
+        <%= f.select :value, options_for_select((1..10).map { |n| [n, n] }, (@user_rating.value.presence || @user_rating.normalized_value&.to_i)), {}, class: "border rounded px-2 py-1" %>
+        <%= f.submit (@user_rating.persisted? ? 'Update rating' : 'Save rating'), class: "btn bg-stone-600 hover:bg-stone-400" %>
+      </div>
+    <% end %>
+    <% if flash[:alert].present? %>
+      <p class="text-red-600 mt-2"><%= flash[:alert] %></p>
+    <% end %>
+  </div>
 </div>
